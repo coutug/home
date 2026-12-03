@@ -183,16 +183,16 @@
     "skills-mattpocock": {
       "flake": false,
       "locked": {
-        "lastModified": 1795799261,
-        "narHash": "sha256-Y+tDX8bKHQ5hGp0R+DSmF2qs8r2tdBg/f4SA9kSeAm4=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+        "lastModified": 1796318153,
+        "narHash": "sha256-4B7L2qluFXSjCT+7rFyVQGbF3CiZIAnJI0cT4zY4DvA=",
+        "owner": "coutug",
+        "repo": "skills-mattpocock",
+        "rev": "2fa977a7342ec8d84a8cdc1cb8936d1e5cf6e93d",
         "type": "github"
       },
       "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
+        "owner": "coutug",
+        "repo": "skills-mattpocock",
         "type": "github"
       }
     },

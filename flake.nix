@@ -23,7 +23,7 @@
       flake = false;
     };
     skills-mattpocock = {
-      url = "github:mattpocock/skills";
+      url = "github:coutug/skills-mattpocock";
       flake = false;
     };
     disko = {
