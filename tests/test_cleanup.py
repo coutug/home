@@ -37,7 +37,10 @@ class SourceCleanup(unittest.TestCase):
                 continue
             with self.subTest(path=name):
                 self.assertIsNone(REMOVED.search(name))
-                self.assertIsNone(REMOVED.search(path.read_text()))
+                # Skill documentation can mention removed apps as examples;
+                # wiring is checked through evaluated profiles below.
+                if "/skills/" not in name:
+                    self.assertIsNone(REMOVED.search(path.read_text()))
 
     def test_detector_covers_helpers_and_editor_names(self):
         for value in ("_tmuxinator", "tmux-resurrect", "tmuxp/kmux.yml", "vscode-extensions", "VSCodium"):
@@ -156,13 +159,15 @@ class ProfileCleanup(unittest.TestCase):
                 self.assertTrue(home["atuin"]["auto_sync"])
                 self.assertEqual(home["atuin"]["sync_frequency"], "20m")
                 for file in (
-                    "opencode/skills",
                     "opencode/agents",
                     "opencode/plugins",
                     "k9s/aliases.yaml",
                     "nvim",
                 ):
                     self.assertIn(file, home["xdgFiles"])
+                self.assertTrue(
+                    any(file.startswith("opencode/skills/") for file in home["xdgFiles"])
+                )
         self.assertIn("hypr/hyprland.lua", self.data["homes"]["laptop"]["xdgFiles"])
         self.assertNotIn("hypr/hyprland.lua", self.data["homes"]["desktop"]["xdgFiles"])
         self.assertIn("containers/systemd/vllm.container", self.data["homes"]["desktop"]["xdgFiles"])

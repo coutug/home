@@ -1,7 +1,5 @@
 # AGENT – Nix configurations
 
-**Language policy:** keep this file in English.
-
 This repo manages Home Manager profiles, NixOS host configurations, and SOPS-encrypted secrets through the root `flake.nix`.
 
 ## Baseline

@@ -2,3 +2,4 @@
 *.swp
 fio-tests.md
 .opencode/
+*/__pycache__

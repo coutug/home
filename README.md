@@ -14,6 +14,24 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 - Ask before running any `home-manager switch`, `nixos-rebuild`, or `nixos-anywhere` command
 - Hosts use `disk-config.nix`; bootstrap generates `hardware-configuration.nix` with `nixos-generate-config`
 
+### OpenCode configuration
+
+After activating Home Manager, `opencode.jsonc` and `cli.json` are writable
+regular files. Before switching again, run `opencode-config diff laptop` (or
+`desktop`) from any directory to compare them with the current checkout's
+rendered configuration. This also lists unmanaged files added under `plugins/`
+and `skills/`. Set `OPENCODE_CONFIG_REPO` if the checkout is not at
+`~/Documents/repo/home`. Exit status 1 means differences were found.
+
+Import wanted changes manually into the repo before switching. Every activation
+warns about differing JSON files and replaces both with the rendered repo
+versions; unmanaged plugin and skill additions remain untouched. The first
+activation saves existing JSON files as `*.pre-writable-backup` once. Do not
+copy the rendered Engram binary path back into the repo: retain
+`@ENGRAM_COMMAND@` there. When promoting an unmanaged plugin or skill to a
+Nix-managed file, move its local copy aside before the first activation that
+installs the managed link. `home-manager switch` requires separate approval.
+
 ### Update Engram
 
 Home Manager pins the Linux x86_64 release binary and the OpenCode plugin to the
