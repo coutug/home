@@ -1,6 +1,8 @@
 ---
 description: Independently evaluates changes, plans, documents, and outputs against requirements; reports evidence-backed findings.
 mode: subagent
+model: openai/gpt-6.2-sol
+variant: medium
 permissions:
   - action: edit
     resource: "*"

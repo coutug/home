@@ -1,6 +1,8 @@
 ---
 description: Audits software, infrastructure, workflows, and data boundaries for evidence-backed security risks.
 mode: subagent
+model: openai/gpt-6.2-sol
+variant: medium
 permissions:
   - action: edit
     resource: "*"
