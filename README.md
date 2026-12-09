@@ -20,9 +20,15 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 push, including `main`; pull requests alone do not start a run. The job checks
 the locked flake, Python and Node regressions, and K9s aliases. It does not
 build production activation packages or run nspawn activation tests; those
-remain opt-in locally. No production secrets or deployment are used. Do not
-require the `Tests` check for merging until a complete GitHub-hosted branch
-run succeeds.
+remain opt-in locally. No production secrets or deployment are used.
+
+GitHub protects `main` with the `Tests` check required and strict up-to-date
+branches. Push each proposed branch to this repository (not a fork) to produce
+the check on its latest commit; a pull-request event alone does not start CI.
+Missing or failing `Tests`, or a branch behind `main`, blocks merging. The
+rule also applies to administrators; force pushes and branch deletion are
+disabled. The check requirement was enabled after a successful GitHub-hosted
+run on both the feature branch and `main`.
 
 ### Standalone workstation activation tests
 
