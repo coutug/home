@@ -21,6 +21,8 @@ This repo manages Home Manager profiles, NixOS host configurations, and SOPS-enc
 - Do not run deployment commands (`home-manager switch`, `nixos-rebuild`, `nixos-anywhere`) without explicit approval.
 - Never commit plaintext secrets; use SOPS.
 - Run `nix flake check` before push or deployment.
+- CI runs on repository pushes only, not pull-request events; keep the single
+  `Tests` job comprehensive, including the nspawn smoke and both profile targets.
 - Run `nix build -L --no-link .#test-laptop` or `.#test-desktop` for independent
   standalone activation coverage; these nspawn tests require daemon
   `uid-range`, `auto-allocate-uids`, and `cgroups` support (see `README.md`).

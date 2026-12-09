@@ -14,6 +14,16 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 - Ask before running any `home-manager switch`, `nixos-rebuild`, or `nixos-anywhere` command
 - Hosts use `disk-config.nix`; bootstrap generates `hardware-configuration.nix` with `nixos-generate-config`
 
+### Continuous integration
+
+`.github/workflows/tests.yml` runs one `Tests` job on every repository branch
+push, including `main`; pull requests alone do not start a run. The job checks
+the locked flake, Python and Node regressions, K9s aliases, and both standalone
+activation targets. Each target builds its production activation package and
+first runs the nspawn smoke test to distinguish runner failures from activation
+regressions. No production secrets or deployment are used. Do not require the
+`Tests` check for merging until a complete GitHub-hosted branch run succeeds.
+
 ### Standalone workstation activation tests
 
 Run either profile independently; these opt-in tests are not part of `nix flake check`:
