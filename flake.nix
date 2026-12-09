@@ -47,6 +47,7 @@
       skills-mattpocock,
       disko,
       k0s-nix,
+      self,
       ...
     }:
     let
@@ -56,6 +57,52 @@
         config.allowUnfree = true;
         overlays = [ nixgl.overlay ];
       };
+      mkProfileTest =
+        profile:
+        let
+          real = self.homeConfigurations.${profile};
+          # Only SOPS inputs and identity change. Production secrets never enter the guest.
+          fixture = import ./tests/sops-fixture.nix { inherit pkgs; };
+          testProfile = real.extendModules {
+            modules = [
+              (
+                { lib, ... }:
+                {
+                  sops.age.keyFile = lib.mkForce "/home/gabriel/.config/sops/age/keys.txt";
+                  sops.secrets = lib.mapAttrs (_: secret: {
+                    sopsFile = lib.mkForce (
+                      if secret.format == "yaml" then fixture + "/kubeconfig.yaml" else fixture + "/opencode.binary"
+                    );
+                  }) real.config.sops.secrets;
+                }
+              )
+            ];
+          };
+          syntax = import ./tests/profile-syntax.nix { inherit pkgs profile; };
+          smoke = import ./tests/nspawn-smoke.nix { inherit pkgs; };
+          activation = import ./tests/profile-activation.nix {
+            inherit
+              pkgs
+              profile
+              real
+              testProfile
+              fixture
+              smoke
+              ;
+          };
+        in
+        pkgs.runCommand "test-${profile}"
+          {
+            inherit syntax activation smoke;
+            production = real.activationPackage;
+          }
+          ''
+            echo "${profile}: syntax: $syntax"
+            echo "${profile}: production activation package: $production"
+            echo "${profile}: nspawn runner: $smoke"
+            echo "${profile}: nspawn activation: $activation"
+            touch "$out"
+          '';
     in
     {
       homeConfigurations = {
@@ -94,6 +141,8 @@
       packages = {
         ${system} = {
           inherit (k0s-nix.packages.${system}) k0s;
+          test-laptop = mkProfileTest "laptop";
+          test-desktop = mkProfileTest "desktop";
         };
       };
 

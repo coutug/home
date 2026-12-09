@@ -14,10 +14,17 @@ This repo manages Home Manager profiles, NixOS host configurations, and SOPS-enc
 - `hosts/`: NixOS host configurations
 - `secrets/`: SOPS-encrypted data consumed by the configs
 - `modules/`: shared NixOS modules
+- `tests/`: focused regressions and opt-in standalone workstation activation tests
 
 ## Global rules
 - Keep all changes declarative and reproducible through the flake.
 - Do not run deployment commands (`home-manager switch`, `nixos-rebuild`, `nixos-anywhere`) without explicit approval.
 - Never commit plaintext secrets; use SOPS.
 - Run `nix flake check` before push or deployment.
+- Run `nix build -L --no-link .#test-laptop` or `.#test-desktop` for independent
+  standalone activation coverage; these nspawn tests require daemon
+  `uid-range`, `auto-allocate-uids`, and `cgroups` support (see `README.md`).
+- Keep activation tests in `tests/` aligned with profile changes: update explicit
+  paths, package checks, and synthetic secret fixtures/assertions when their
+  contracts change; run the affected `test-laptop` or `test-desktop` target.
 - If structure or operational rules change, update the relevant `AGENTS.md`.

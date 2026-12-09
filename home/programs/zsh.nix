@@ -76,7 +76,9 @@
       pkgls = "pacman -Qq | fzf --preview 'pacman -Qil {}' --layout=reverse --bind 'enter:execute(pacman -Qil {} | less)'";
       kval = "kubeconform -summary -schema-location default -schema-location \"https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json\"";
       nix-desktop = "home-manager switch --flake .#desktop -b back";
+      nix-desktop-test = "nix build -L --no-link --no-update-lock-file .#test-desktop";
       nix-laptop = "home-manager switch --flake .#laptop -b back";
+      nix-laptop-test = "nix build -L --no-link --no-update-lock-file .#test-laptop";
       nix-mini1 = "nix run nixpkgs#nixos-rebuild -- switch --flake .#nixos-mini1 --target-host root@nixos-mini1 --build-host root@nixos-mini1";
       nix-mini2 = "nix run nixpkgs#nixos-rebuild -- switch --flake .#nixos-mini2 --target-host root@nixos-mini2 --build-host root@nixos-mini2";
       nix-mini3 = "nix run nixpkgs#nixos-rebuild -- switch --flake .#nixos-mini3 --target-host root@nixos-mini3 --build-host root@nixos-mini3";

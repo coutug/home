@@ -14,6 +14,45 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 - Ask before running any `home-manager switch`, `nixos-rebuild`, or `nixos-anywhere` command
 - Hosts use `disk-config.nix`; bootstrap generates `hardware-configuration.nix` with `nixos-generate-config`
 
+### Standalone workstation activation tests
+
+Run either profile independently; these opt-in tests are not part of `nix flake check`:
+
+```sh
+nix build -L --no-link .#test-laptop
+nix build -L --no-link .#test-desktop
+```
+
+Each target parses relevant Nix files, builds the unchanged standalone Home
+Manager activation package against locked inputs, then tests activation as
+`gabriel` in a fresh systemd-nspawn guest (no host home mounted). It checks
+installed links and regular files, package commands, profile isolation, and
+SOPS-managed path and permission metadata. Secrets use synthetic encrypted
+fixtures and a test-only Age identity; production credentials are not used.
+No `home-manager switch` or host deployment occurs.
+
+The Nix daemon running the test must support `uid-range`, set
+`auto-allocate-uids = true`, and enable the `auto-allocate-uids` and `cgroups`
+experimental features with `use-cgroups = true`. A minimal nspawn guest and
+systemd user session run first: failure there is a runner problem, not a
+profile regression. Guest-only PAM and `XDG_RUNTIME_DIR` overrides allow the
+user session to start in the Nix sandbox; workstation PAM is unchanged. Syntax
+and production builds can still be checked separately with
+`nix-instantiate --parse` and:
+
+```sh
+nix build --no-link .#homeConfigurations.laptop.activationPackage .#homeConfigurations.desktop.activationPackage
+```
+
+The activation guest needs a writable Nix store root and its own Nix database.
+Before boot, its launcher creates a private store directory in the build
+sandbox, preserves store symlinks, and bind-mounts existing closure entries
+read-only beneath it. New store objects and all database/profile changes remain
+private to the test. No host daemon socket or database is mounted. The launcher
+requires the outer Nix build sandbox; do not run it directly with host root
+privileges. Its diagnostics use stderr because the nspawn driver does not drain
+launcher stdout.
+
 ### OpenCode configuration
 
 After activating Home Manager, `opencode.jsonc` and `cli.json` are writable
@@ -71,4 +110,4 @@ Read the nearest `AGENTS.md` before editing a subtree:
 - Profiles do not configure or install tmux/kmux, tmuxp/tmuxinator, VS Code, or VSCodium.
   This does not uninstall manually installed tools or remove unmanaged dotfiles.
 - Run `python3 tests/test_cleanup.py` for removal and profile-composition regressions;
-  see [testing.md](testing.md) for other non-activating checks.
+  use standalone activation tests above for clean workstation installs.
