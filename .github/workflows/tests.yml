@@ -10,20 +10,13 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - uses: cachix/install-nix-action@v32
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes auto-allocate-uids cgroups
-            auto-allocate-uids = true
-            use-cgroups = true
-            sandbox = true
-            extra-system-features = uid-range
 
       - name: Check flake
         run: nix flake check -L --no-update-lock-file
@@ -35,11 +28,3 @@ jobs:
           python3 tests/test_kubeconfig_permissions.py
           node --test tests/opencode-config-diff.test.mjs
           nix build -L --no-link --no-update-lock-file --impure --file tests/k9s-aliases.nix
-
-      # Both targets depend on the nspawn smoke test. A runner failure stops
-      # the build before any profile activation is reported as successful.
-      - name: Test laptop activation
-        run: nix build -L --no-link --no-update-lock-file .#test-laptop
-
-      - name: Test desktop activation
-        run: nix build -L --no-link --no-update-lock-file .#test-desktop

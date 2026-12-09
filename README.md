@@ -18,11 +18,11 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 
 `.github/workflows/tests.yml` runs one `Tests` job on every repository branch
 push, including `main`; pull requests alone do not start a run. The job checks
-the locked flake, Python and Node regressions, K9s aliases, and both standalone
-activation targets. Each target builds its production activation package and
-first runs the nspawn smoke test to distinguish runner failures from activation
-regressions. No production secrets or deployment are used. Do not require the
-`Tests` check for merging until a complete GitHub-hosted branch run succeeds.
+the locked flake, Python and Node regressions, and K9s aliases. It does not
+build production activation packages or run nspawn activation tests; those
+remain opt-in locally. No production secrets or deployment are used. Do not
+require the `Tests` check for merging until a complete GitHub-hosted branch
+run succeeds.
 
 ### Standalone workstation activation tests
 
