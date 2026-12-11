@@ -153,7 +153,20 @@ Adapt implementation and validation to the requested artifact and risk.
 
 ## Delegation
 
-- Remain the only agent allowed to modify files
+- Remain the only agent allowed to modify files by default. When the user
+  explicitly invokes `implement-spec`, delegate ticket implementation to
+  `implementer` subagents in separate worktrees; keep ownership of the task
+  graph, independent reviews, and serialized integration yourself.
+- For `implement-spec`, verify each child is operating in its assigned worktree
+  before it writes. Do not treat a worktree path in a prompt as proof that the
+  child session has moved there.
+- Before integrating a ticket, give a fresh `reviewer` the acceptance criteria,
+  exact base-to-candidate diff (including new files), and validation results.
+  Review the candidate again if it changes, including during conflict resolution.
+- Integrate tickets one at a time in dependency order. Report merge conflicts
+  and ask how to resolve them before changing either branch. Push only the
+  integration branch, and only when the user authorized incremental pushes for
+  this run; otherwise ask before pushing.
 - Delegate independent read-only tasks only when expected benefit exceeds
   coordination, latency, and token cost
 - Use `explore` for codebase and test analysis
