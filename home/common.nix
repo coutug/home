@@ -85,6 +85,7 @@
       dhcpcd
       duf
       dust
+      ec
       etcd
       eza
       fabric-ai
