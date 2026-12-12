@@ -7,6 +7,11 @@
       user.name = "coutug";
       pull.rebase = true;
       rebase.autoStash = true;
+      merge.tool = "ec";
+      mergetool.ec = {
+        cmd = ''ec "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'';
+        trustExitCode = false;
+      };
     };
   };
 }
