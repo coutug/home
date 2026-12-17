@@ -123,6 +123,7 @@
       man
       meslo-lgs-nf
       minikube
+      mise
       navi
       nil
       nix-zsh-completions
