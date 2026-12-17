@@ -3,11 +3,10 @@
   programs.mise = {
     enable = true;
     enableZshIntegration = true;
-    # globalConfig = {
-    #
-    # };
-    # setting = {
-    #
-    # };
+    globalConfig = {
+      settings = {
+        python.uv_venv_auto = "create|source";
+      };
+    };
   };
 }
