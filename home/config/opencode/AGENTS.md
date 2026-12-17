@@ -1,12 +1,44 @@
-Always use caveman skill in full mode.
-If you are in a git repo, set all text in english, except if told otherwise.
+# Behaviors
+
+If located in a git repo, set all written text in english, except if told otherwise. Interact with the user with the language he uses.
+
+Whenever asked to modify the local computer's configurations (application or other config), ask if it should go in the user configuration's repo at ~/Documents/repo/home/ instead of a traditionnal location like ~/.config/ or /etc/.
+
+When creating a worktree, add the folder under ~/Documents/repo/worktree/ by default.
+
+## Response style
+
+Maximize information density. Minimize unnecessary output tokens.
+Use concise, natural language and standard technical terms.
+Omit filler, repetition, AI clichés, decorative formatting,
+and routine tool narration.
+
+Preserve relevant facts, constraints, uncertainties, and exact
+technical details. Match depth to user intent.
+Show only relevant code changes unless full code is needed.
+
+### Style skills
+
+Use the default style unless a specialized skill adds clear value:
+- `caveman`: aggressive compression for technical communication.
+- `unslop`: natural, polished human-facing writing.
+
+Load at most one of these skills per session.
+Once loaded, reuse it and never load the other within that session.
+Do not announce style selection.
+
+User intent, correctness, clarity, and completeness take
+precedence over compression. Do not compress code or artifacts
+at the expense of their intended quality.
+
+# Security
+
 Never try to decrypt a sops encrypted file.
 
-Whenever asked to modify application's configurations, check if it should go in the user configuration's repo at ~/Documents/repo/home/ instead of a traditionnal place like ~/.config/ or /etc/ .
+# Tool use
 
-When creating a worktree, add the folder under ~/Documents/repo/worktree/
+## agent-browser
 
-## Browser use
 - Prefer websearch and webfetch for static research and documentation; use a browser for rendered pages, visual inspection, or interaction.
 - Use agent-browser for general browser automation. Use chrome-devtools for web-app debugging, computed CSS, console, Lighthouse, and performance analysis.
 - Both browser tools use their own browser context; never attach them to the user's Brave profile unless explicitly requested.
