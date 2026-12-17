@@ -26,6 +26,10 @@
       url = "github:coutug/skills-mattpocock";
       flake = false;
     };
+    skills-cursor = {
+      url = "github:cursor/plugins";
+      flake = false;
+    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,6 +49,7 @@
       opencode,
       nvim-config,
       skills-mattpocock,
+      skills-cursor,
       disko,
       k0s-nix,
       self,
@@ -115,7 +120,7 @@
               opencode
               nvim-config
               ;
-            opencodeSkillSources = { inherit skills-mattpocock; };
+            opencodeSkillSources = { inherit skills-mattpocock skills-cursor; };
           };
           modules = [
             ./home/laptop.nix
@@ -130,7 +135,7 @@
               opencode
               nvim-config
               ;
-            opencodeSkillSources = { inherit skills-mattpocock; };
+            opencodeSkillSources = { inherit skills-mattpocock skills-cursor; };
           };
           modules = [
             ./home/desktop.nix

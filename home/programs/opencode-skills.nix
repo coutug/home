@@ -7,6 +7,9 @@ let
     ) (builtins.readDir localDir)
   );
   externalSkills = {
+    # cursor
+    unslop = "${opencodeSkillSources.skills-cursor}/pstack/skills/unslop";
+
     # mattpocock
     grilling = "${opencodeSkillSources.skills-mattpocock}/skills/productivity/grilling";
     grill-me = "${opencodeSkillSources.skills-mattpocock}/skills/productivity/grill-me";

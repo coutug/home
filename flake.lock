@@ -176,8 +176,25 @@
         "nixpkgs": "nixpkgs",
         "nvim-config": "nvim-config",
         "opencode": "opencode",
+        "skills-cursor": "skills-cursor",
         "skills-mattpocock": "skills-mattpocock",
         "sops-nix": "sops-nix"
+      }
+    },
+    "skills-cursor": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797464919,
+        "narHash": "sha256-l+9Ry36iEKFUydYfnSyCBfmAtDnfS8GSLvw8qjOaNY8=",
+        "owner": "cursor",
+        "repo": "plugins",
+        "rev": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cursor",
+        "repo": "plugins",
+        "type": "github"
       }
     },
     "skills-mattpocock": {
