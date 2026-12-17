@@ -25,6 +25,7 @@
     ./programs/home-manager.nix
     ./programs/htop.nix
     ./programs/k9s.nix
+    ./programs/mise.nix
     ./programs/neovim.nix
     ./programs/obs-studio.nix
     ./programs/opencode.nix
@@ -123,7 +124,6 @@
       man
       meslo-lgs-nf
       minikube
-      mise
       navi
       nil
       nix-zsh-completions
