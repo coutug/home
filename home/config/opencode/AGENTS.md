@@ -19,7 +19,7 @@ Show only relevant code changes unless full code is needed.
 
 ### Style skills
 
-Use the default style unless a specialized skill adds clear value:
+Use the most appropriate following skill, except if you don't see any clear value:
 - `caveman`: aggressive compression for technical communication.
 - `unslop`: natural, polished human-facing writing.
 
