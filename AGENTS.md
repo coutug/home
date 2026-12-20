@@ -12,7 +12,7 @@ This repo manages Home Manager profiles, NixOS host configurations, and SOPS-enc
 ## Repository map
 - `home/`: Home Manager profiles and reusable program modules
 - `hosts/`: NixOS host configurations
-- `secrets/`: SOPS-encrypted data consumed by the configs
+- `secrets/`: SOPS-encrypted data consumed by the configs. Never manipulate any of those values
 - `modules/`: shared NixOS modules
 - `tests/`: focused regressions and opt-in standalone workstation activation tests
 
