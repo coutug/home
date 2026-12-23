@@ -68,6 +68,9 @@ for relative in (
     ".kube/kubie.yaml",
     ".ssh/config",
     ".config/opencode/AGENTS.md",
+    ".config/opencode/skills/frontend-design/SKILL.md",
+    ".config/opencode/skills/web-design-guidelines/SKILL.md",
+    ".config/opencode/skills/supabase-postgres-best-practices/SKILL.md",
 ):
     path = home / relative
     check(path.is_symlink() and path.is_file(), "representative file", str(path))

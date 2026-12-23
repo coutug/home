@@ -30,6 +30,18 @@
       url = "github:cursor/plugins";
       flake = false;
     };
+    skills-anthropic = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
+    skills-vercel = {
+      url = "github:vercel-labs/agent-skills";
+      flake = false;
+    };
+    skills-supabase = {
+      url = "github:supabase/agent-skills";
+      flake = false;
+    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -50,6 +62,9 @@
       nvim-config,
       skills-mattpocock,
       skills-cursor,
+      skills-anthropic,
+      skills-vercel,
+      skills-supabase,
       disko,
       k0s-nix,
       self,
@@ -61,6 +76,15 @@
         inherit system;
         config.allowUnfree = true;
         overlays = [ nixgl.overlay ];
+      };
+      opencodeSkillSources = {
+        inherit
+          skills-mattpocock
+          skills-cursor
+          skills-anthropic
+          skills-vercel
+          skills-supabase
+          ;
       };
       mkProfileTest =
         profile:
@@ -119,8 +143,8 @@
               sops-nix
               opencode
               nvim-config
+              opencodeSkillSources
               ;
-            opencodeSkillSources = { inherit skills-mattpocock skills-cursor; };
           };
           modules = [
             ./home/laptop.nix
@@ -134,8 +158,8 @@
               sops-nix
               opencode
               nvim-config
+              opencodeSkillSources
               ;
-            opencodeSkillSources = { inherit skills-mattpocock skills-cursor; };
           };
           modules = [
             ./home/desktop.nix

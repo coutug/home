@@ -7,6 +7,10 @@ let
     ) (builtins.readDir localDir)
   );
   externalSkills = {
+    frontend-design = "${opencodeSkillSources.skills-anthropic}/skills/frontend-design";
+    web-design-guidelines = "${opencodeSkillSources.skills-vercel}/skills/web-design-guidelines";
+    supabase-postgres-best-practices = "${opencodeSkillSources.skills-supabase}/skills/supabase-postgres-best-practices";
+
     # cursor
     unslop = "${opencodeSkillSources.skills-cursor}/pstack/skills/unslop";
 
