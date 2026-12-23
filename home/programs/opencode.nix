@@ -88,6 +88,10 @@ in
   config = {
     sops.secrets = builtins.listToAttrs (map mkOpencodeSecret opencodeSecretNames);
 
+    # Keep goal state outside disposable Git worktrees.
+    home.sessionVariables.OPENCODE_GOAL_STATE_PATH =
+      "${config.xdg.stateHome}/opencode-goal-plugin/state.json";
+
     home.packages = [
       opencode.packages.${pkgs.stdenv.hostPlatform.system}.default
       engram
