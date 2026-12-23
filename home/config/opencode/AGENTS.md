@@ -37,6 +37,13 @@ Never try to decrypt a sops encrypted file.
 
 # Tool use
 
+## Context7
+
+Prefer Context7 for library and framework documentation, API references,
+and examples matching the project's version. Fall back to official docs
+when Context7 is unavailable or lacks coverage. Use public terms only;
+keep secrets, private code, and internal identifiers out of queries.
+
 ## agent-browser
 
 - Prefer websearch and webfetch for static research and documentation; use a browser for rendered pages, visual inspection, or interaction.
