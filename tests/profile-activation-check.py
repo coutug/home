@@ -68,6 +68,8 @@ for relative in (
     ".kube/kubie.yaml",
     ".ssh/config",
     ".config/opencode/AGENTS.md",
+    ".config/opencode/commands/implement-issues.md",
+    ".config/opencode/skills/implement/SKILL.md",
     ".config/opencode/skills/frontend-design/SKILL.md",
     ".config/opencode/skills/web-design-guidelines/SKILL.md",
     ".config/opencode/skills/supabase-postgres-best-practices/SKILL.md",
