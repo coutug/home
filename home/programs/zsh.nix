@@ -82,6 +82,7 @@
       nix-mini1 = "nix run nixpkgs#nixos-rebuild -- switch --flake .#nixos-mini1 --target-host root@nixos-mini1 --build-host root@nixos-mini1";
       nix-mini2 = "nix run nixpkgs#nixos-rebuild -- switch --flake .#nixos-mini2 --target-host root@nixos-mini2 --build-host root@nixos-mini2";
       nix-mini3 = "nix run nixpkgs#nixos-rebuild -- switch --flake .#nixos-mini3 --target-host root@nixos-mini3 --build-host root@nixos-mini3";
+      eas = "ssh -t coolify 'docker exec -it 524goqoqv0t4vaup2zelaa4f-20261224T013308 sh'";
     };
 
     initContent = lib.mkMerge [

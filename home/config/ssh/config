@@ -16,7 +16,7 @@ Host nixos-mini3
     Port 22
     IdentityFile ~/.ssh/id_ed25519
 
-Host eas
+Host coolify
     HostName 187.6.168.179
     User root
     Port 22
