@@ -17,7 +17,7 @@ Host nixos-mini3
     IdentityFile ~/.ssh/id_ed25519
 
 Host eas
-    Host 187.6.168.179
+    HostName 187.6.168.179
     User root
     Port 22
     IdentityFile ~/.ssh/id_ed25519_hostinger
