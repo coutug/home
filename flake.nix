@@ -22,6 +22,14 @@
       url = "github:coutug/nvim";
       flake = false;
     };
+    backend-wezterm = {
+      url = "github:smart-splits-nvim/backend-wezterm";
+      flake = false;
+    };
+    sync-panes = {
+      url = "github:annie444/sync-panes.wez";
+      flake = false;
+    };
     skills-mattpocock = {
       url = "github:coutug/skills-mattpocock";
       flake = false;
@@ -60,6 +68,8 @@
       sops-nix,
       opencode,
       nvim-config,
+      backend-wezterm,
+      sync-panes,
       skills-mattpocock,
       skills-cursor,
       skills-anthropic,
@@ -143,6 +153,8 @@
               sops-nix
               opencode
               nvim-config
+              backend-wezterm
+              sync-panes
               opencodeSkillSources
               ;
           };
@@ -158,6 +170,8 @@
               sops-nix
               opencode
               nvim-config
+              backend-wezterm
+              sync-panes
               opencodeSkillSources
               ;
           };
