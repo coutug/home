@@ -17,7 +17,6 @@
   imports = [
     sops-nix.homeManagerModules.sops
     ./programs/atuin.nix
-    ./programs/agent-orchestrator.nix
     ./programs/bat.nix
     ./programs/bottom.nix
     ./programs/fzf.nix

@@ -152,7 +152,7 @@ class ProfileCleanup(unittest.TestCase):
                 self.assertIn("yy", home["plugins"])
                 for program in ("atuin", "neovim", "wezterm", "k9s"):
                     self.assertTrue(home["programs"][program], program)
-                for package in ("clipboard-jh", "kubie", "kubectl", "agent-orchestrator"):
+                for package in ("clipboard-jh", "kubie", "kubectl"):
                     self.assertIn(package, home["packages"])
                 self.assertEqual(home["aliases"]["nv"], "nvim")
                 self.assertEqual(home["aliases"]["kc"], "kubie ctx")

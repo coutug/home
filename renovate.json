@@ -41,14 +41,6 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^flake\\.nix$/"],
-      "matchStrings": [
-        "file\\+https://github\\.com/(?<depName>OrchestratorInc/agent-orchestrator)/releases/download/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/agent-orchestrator-linux-x64\\.AppImage"
-      ],
-      "datasourceTemplate": "github-releases"
-    },
-    {
-      "customType": "regex",
       "managerFilePatterns": ["/^home/config/opencode/opencode\\.jsonc$/"],
       "matchStringsStrategy": "recursive",
       "matchStrings": [
@@ -116,15 +108,6 @@
       "matchUpdateTypes": ["minor", "patch"],
       "matchJsonata": ["isBreaking != true"],
       "groupName": "OpenCode plugins and MCP servers"
-    },
-    {
-      "matchManagers": ["custom.regex"],
-      "matchPackageNames": ["OrchestratorInc/agent-orchestrator"],
-      "postUpgradeTasks": {
-        "installTools": { "nix": {} },
-        "commands": ["nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update agent-orchestrator"],
-        "fileFilters": ["flake.lock"]
-      }
     },
     {
       "matchManagers": ["nix"],

@@ -20,7 +20,7 @@ jobs:
           token: ${{ secrets.RENOVATE_TOKEN }}
           renovate-version: '45.56.4'
         env:
-          RENOVATE_ALLOWED_COMMANDS: '^nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update (agent-orchestrator|engram-bin engram-plugin|ocmonitor|opencode)$'
+          RENOVATE_ALLOWED_COMMANDS: '^nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update (engram-bin engram-plugin|ocmonitor|opencode)$'
           RENOVATE_REPOSITORIES: '["${{ github.repository }}"]'
           RENOVATE_ONBOARDING: 'false'
           RENOVATE_REQUIRE_CONFIG: required

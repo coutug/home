@@ -3,10 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    agent-orchestrator = {
-      url = "file+https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage";
-      flake = false;
-    };
     ocmonitor = {
       url = "file+https://files.pythonhosted.org/packages/source/o/opencode-monitor/opencode_monitor-1.0.6.tar.gz";
       flake = false;
@@ -79,7 +75,6 @@
   outputs =
     {
       nixpkgs,
-      agent-orchestrator,
       home-manager,
       nixgl,
       sops-nix,
@@ -183,7 +178,6 @@
           extraSpecialArgs = {
             inherit
               nixgl
-              agent-orchestrator
               engramRelease
               ocmonitor
               sops-nix
@@ -203,7 +197,6 @@
           extraSpecialArgs = {
             inherit
               nixgl
-              agent-orchestrator
               engramRelease
               ocmonitor
               sops-nix

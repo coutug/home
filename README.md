@@ -49,15 +49,6 @@ It groups non-breaking minor and patch updates. Majors and updates flagged
 as breaking (including some `0.x` releases) stay separate. Review the JSONC
 diff for version-only changes; OpenCode and `npx` still install at runtime.
 
-Agent Orchestrator is a separate GitHub release update. Renovate replaces the
-Linux x64 AppImage tag in `flake.nix`, then runs only the allowlisted Nix
-command to refresh `agent-orchestrator` in `flake.lock`. To reproduce locally,
-change the tag and run `nix flake update agent-orchestrator`. Check that no
-other input changed and that a second run leaves the lock identical.
-Run `nix flake check --no-update-lock-file` and build both workstation tests
-below before merging. If the asset is missing or the lock is stale, leave
-the PR unmerged.
-
 Renovate tracks OCMonitor through the PyPI source filename in `flake.nix`.
 After changing the filename, run `nix flake update ocmonitor` and verify
 only that input changed. Both workstation tests run `ocmonitor --help`.
