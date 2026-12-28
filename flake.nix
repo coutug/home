@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    agent-orchestrator = {
+      url = "file+https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -63,6 +67,7 @@
   outputs =
     {
       nixpkgs,
+      agent-orchestrator,
       home-manager,
       nixgl,
       sops-nix,
@@ -150,6 +155,7 @@
           extraSpecialArgs = {
             inherit
               nixgl
+              agent-orchestrator
               sops-nix
               opencode
               nvim-config
@@ -167,6 +173,7 @@
           extraSpecialArgs = {
             inherit
               nixgl
+              agent-orchestrator
               sops-nix
               opencode
               nvim-config
