@@ -62,6 +62,14 @@ Renovate tracks OCMonitor through the PyPI source filename in `flake.nix`.
 After changing the filename, run `nix flake update ocmonitor` and verify
 only that input changed. Both workstation tests run `ocmonitor --help`.
 
+Renovate looks up both k0s charts in the repositories declared in
+`hosts/k0s/k0s-config.nix`. Each chart gets its own PR, separate from
+application updates and major upgrades. Cilium stays on `-pre.N` releases.
+Switching to RC or stable requires a deliberate policy change. Use
+`--dry-run=lookup` instead of `extract` below to check both registries.
+Review the generated spec with `nix eval --json --file hosts/k0s/k0s-config.nix extensions.helm`:
+only chart versions should change. No deployment is needed.
+
 Validate with `renovate-config-validator --strict` and inspect discovery with
 `LOG_LEVEL=debug RENOVATE_CONFIG="$(cat renovate.json)" renovate --platform=local --dry-run=extract`.
 After merging, dispatch twice with an update pending. Verify the same bot
