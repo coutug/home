@@ -19,7 +19,7 @@ Show only relevant code changes unless full code is needed.
 
 ### Style skills
 
-Use the most appropriate following skill, except if you don't see any clear value:
+Always use the most appropriate of those 2 skills at the start of a conversation:
 - `caveman`: aggressive compression for technical communication.
 - `unslop`: natural, polished human-facing writing.
 
