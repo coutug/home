@@ -1,5 +1,17 @@
 {
   "nodes": {
+    "agent-orchestrator": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-HIw0lIj62zly9xsxDEmc6Ih6873/mXxLnL+PZROSayU=",
+        "type": "file",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage"
+      }
+    },
     "backend-wezterm": {
       "flake": false,
       "locked": {
@@ -185,6 +197,7 @@
     },
     "root": {
       "inputs": {
+        "agent-orchestrator": "agent-orchestrator",
         "backend-wezterm": "backend-wezterm",
         "disko": "disko",
         "home-manager": "home-manager",
