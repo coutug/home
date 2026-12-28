@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "backend-wezterm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790025658,
+        "narHash": "sha256-9kDZAoYqQMtSGAE9w70UtkW/DLUmmwVAwCxDxk8om1E=",
+        "owner": "smart-splits-nvim",
+        "repo": "backend-wezterm",
+        "rev": "ae840db696791f638c190c3e0534d2ddfcd5e6a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smart-splits-nvim",
+        "repo": "backend-wezterm",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -169,6 +185,7 @@
     },
     "root": {
       "inputs": {
+        "backend-wezterm": "backend-wezterm",
         "disko": "disko",
         "home-manager": "home-manager",
         "k0s-nix": "k0s-nix",
@@ -181,7 +198,8 @@
         "skills-mattpocock": "skills-mattpocock",
         "skills-supabase": "skills-supabase",
         "skills-vercel": "skills-vercel",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "sync-panes": "sync-panes"
       }
     },
     "skills-anthropic": {
@@ -281,6 +299,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "sync-panes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1783634442,
+        "narHash": "sha256-RgrMNW5GJ+WaJnioj2DfAWdBw6fxQezNJEYV4tqroSo=",
+        "owner": "annie444",
+        "repo": "sync-panes.wez",
+        "rev": "2cfa9fea761e507b62a09daa1d8bef440a40265c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "annie444",
+        "repo": "sync-panes.wez",
         "type": "github"
       }
     },

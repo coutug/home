@@ -1,22 +1,10 @@
 {
   config,
   pkgs,
+  backend-wezterm,
+  sync-panes,
   ...
 }:
-let
-  backend-wezterm = pkgs.fetchFromGitHub {
-    owner = "smart-splits-nvim";
-    repo = "backend-wezterm";
-    rev = "ae840db696791f638c190c3e0534d2ddfcd5e6a7";
-    hash = "sha256-9kDZAoYqQMtSGAE9w70UtkW/DLUmmwVAwCxDxk8om1E=";
-  };
-  sync-panes = pkgs.fetchFromGitHub {
-    owner = "annie444";
-    repo = "sync-panes.wez";
-    rev = "2cfa9fea761e507b62a09daa1d8bef440a40265c";
-    hash = "sha256-RgrMNW5GJ+WaJnioj2DfAWdBw6fxQezNJEYV4tqroSo=";
-  };
-in
 {
   programs.wezterm = {
     package = config.lib.nixGL.wrap pkgs.wezterm;
