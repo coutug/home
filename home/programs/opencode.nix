@@ -6,6 +6,8 @@
   ...
 }:
 let
+  ocmonitor = import ./ocmonitor.nix { inherit pkgs; };
+
   engramRelease = builtins.fromJSON (builtins.readFile ./engram-version.json);
   engramVersion = engramRelease.version;
   engram = pkgs.stdenvNoCC.mkDerivation {
@@ -94,6 +96,7 @@ in
 
     home.packages = [
       opencode.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ocmonitor
       engram
       (pkgs.python3.withPackages (pythonPackages: [ pythonPackages.pyyaml ]))
       opencodeConfig
@@ -137,6 +140,8 @@ in
     '';
 
     xdg.configFile = {
+      "ocmonitor/config.toml".source = ../config/ocmonitor/config.toml;
+
       "opencode/agents" = {
         source = ../config/opencode/agents;
         recursive = true;

@@ -1,0 +1,16 @@
+[paths]
+database_file = "~/.local/share/opencode/opencode.db"
+
+[ui]
+theme = "dark"
+
+[models]
+remote_fallback = false
+
+[currency]
+code = "USD"
+remote_rates = false
+
+[metrics]
+host = "127.0.0.1"
+port = 9090

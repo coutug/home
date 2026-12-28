@@ -67,6 +67,7 @@ for relative in (
     ".config/k9s/aliases.yaml",
     ".kube/kubie.yaml",
     ".ssh/config",
+    ".config/ocmonitor/config.toml",
     ".config/opencode/AGENTS.md",
     ".config/opencode/commands/implement-issues.md",
     ".config/opencode/skills/implement/SKILL.md",
@@ -118,7 +119,7 @@ profile_path = Path(expected["profileDirectory"])
 check(profile_path.exists(), "package profile", str(profile_path))
 check((profile_path / "bin").is_dir(), "package profile", str(profile_path))
 check(home_path.is_dir(), "package environment", str(home_path))
-for command in ("k9s", "kubectl"):
+for command in ("k9s", "kubectl", "ocmonitor"):
     check((profile_path / "bin" / command).is_file(), "package", f"{command} missing from profile")
     script = f'. "{profile_path}/etc/profile.d/hm-session-vars.sh"; command -v {command}'
     resolved = run(["bash", "-c", script])
@@ -127,6 +128,8 @@ for command in ("k9s", "kubectl"):
         "user shell",
         f"{command} resolved to {resolved!r}",
     )
+
+run([str(profile_path / "bin" / "ocmonitor"), "--help"])
 
 check(expected["secretPaths"], "secrets", "no configured secrets")
 check(
