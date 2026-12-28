@@ -37,8 +37,10 @@ The branch guard applies only to this job. Other workflows on branches in
 this repository can reference the secret, so restrict write access to trusted users.
 
 The native Nix manager runs `nix flake update` as one lock maintenance PR.
-It leaves channel references and explicit tags in `flake.nix` for manual
-review. GitHub Actions minor, patch and digest updates share a separate PR;
+It leaves channel references and explicit tags in `flake.nix` unchanged.
+A separate Renovate rule tracks OpenCode releases tagged `vX.Y.Z` and runs
+`nix flake update opencode` in the same PR as the tag change.
+GitHub Actions minor, patch and digest updates share a separate PR;
 major versions get individual PRs. Review and merge manually.
 
 In `home/config/opencode/opencode.jsonc`, Renovate tracks exact npm versions

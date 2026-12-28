@@ -6,6 +6,15 @@
       "customType": "regex",
       "managerFilePatterns": ["/^flake\\.nix$/"],
       "matchStrings": [
+        "github:(?<depName>anomalyco/opencode)\\?ref=v(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^flake\\.nix$/"],
+      "matchStrings": [
         "file\\+https://files\\.pythonhosted\\.org/packages/source/o/(?<depName>opencode-monitor)/opencode_monitor-(?<currentValue>\\d+\\.\\d+\\.\\d+)\\.tar\\.gz"
       ],
       "datasourceTemplate": "pypi",
@@ -58,6 +67,15 @@
     "groupName": "Flake inputs"
   },
   "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["anomalyco/opencode"],
+      "postUpgradeTasks": {
+        "installTools": { "nix": {} },
+        "commands": ["nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update opencode"],
+        "fileFilters": ["flake.lock"]
+      }
+    },
     {
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["opencode-monitor"],
