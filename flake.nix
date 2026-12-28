@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     agent-orchestrator = {
-      url = "file+https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage";
+      url = "file+https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.16.2/agent-orchestrator-linux-x64.AppImage";
       flake = false;
     };
     home-manager = {

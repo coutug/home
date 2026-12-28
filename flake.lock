@@ -3,13 +3,13 @@
     "agent-orchestrator": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-HIw0lIj62zly9xsxDEmc6Ih6873/mXxLnL+PZROSayU=",
+        "narHash": "sha256-31TLTqpL1Aws8ucrNKahN3YJVox8qa/J+4KFmw25XVY=",
         "type": "file",
-        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage"
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.16.2/agent-orchestrator-linux-x64.AppImage"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage"
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.16.2/agent-orchestrator-linux-x64.AppImage"
       }
     },
     "backend-wezterm": {
