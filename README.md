@@ -17,7 +17,8 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 ### Continuous integration
 
 `.github/workflows/tests.yml` runs one `Tests` job on every repository branch
-push and on pull requests, including bot PRs. The read-only job checks
+push, including Renovate branch pushes. Opening a PR does not trigger a
+second run. The read-only job checks
 the locked flake, Python and Node regressions, and K9s aliases. It does not
 build production activation packages or run nspawn activation tests; those
 remain opt-in locally. No production secrets or deployment are used. Do not
@@ -43,8 +44,7 @@ major versions get individual PRs. Review and merge manually.
 Validate with `renovate-config-validator --strict` and inspect discovery with
 `LOG_LEVEL=debug RENOVATE_CONFIG="$(cat renovate.json)" renovate --platform=local --dry-run=extract`.
 After merging, dispatch twice with an update pending. Verify the same bot
-PR remains open, its `pull_request` Tests run passes with lock changes
-forbidden, and the push run also passes.
+PR remains open and its branch push passes `Tests` with lock changes forbidden.
 
 ### Standalone workstation activation tests
 
