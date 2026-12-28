@@ -165,6 +165,7 @@ pkgs.testers.runNixOSTest {
         print(output)
         if status:
             raise AssertionError("${profile}: activation returned " + str(status))
+        assert "pkg-audit (${profile}):" in output, "workstation audit did not run"
     with subtest("${profile}: SOPS user service"):
         machine.wait_until_succeeds("runuser -u gabriel -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user show -p Result sops-nix.service | grep -qx 'Result=success' && test -L /home/gabriel/.kube/kubeconfig/nixos-mini.yml", timeout=90)
     with subtest("${profile}: installed files and package environment"):

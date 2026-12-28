@@ -119,7 +119,7 @@ profile_path = Path(expected["profileDirectory"])
 check(profile_path.exists(), "package profile", str(profile_path))
 check((profile_path / "bin").is_dir(), "package profile", str(profile_path))
 check(home_path.is_dir(), "package environment", str(home_path))
-for command in ("k9s", "kubectl", "ocmonitor"):
+for command in ("k9s", "kubectl", "ocmonitor", "pkg-audit"):
     check((profile_path / "bin" / command).is_file(), "package", f"{command} missing from profile")
     script = f'. "{profile_path}/etc/profile.d/hm-session-vars.sh"; command -v {command}'
     resolved = run(["bash", "-c", script])

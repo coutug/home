@@ -14,6 +14,36 @@ Declarative Home Manager profiles, NixOS host definitions, and SOPS-encrypted se
 - Ask before running any `home-manager switch`, `nixos-rebuild`, or `nixos-anywhere` command
 - Hosts use `disk-config.nix`; bootstrap generates `hardware-configuration.nix` with `nixos-generate-config`
 
+### Workstation package audit
+
+Prefer Home Manager for user configuration, even when Pacman or Yay installs
+the program. Keep intentional explicit Arch packages in `home/packages/<profile>.txt`
+(one name per line, sorted). The laptop list is an initial snapshot for review.
+Desktop skips comparison until you review `pacman -Qqe | LC_ALL=C sort` **on the
+desktop** and add `home/packages/desktop.txt` to Git. Do not overwrite a reviewed
+manifest with a fresh snapshot: that would hide drift.
+
+Each workstation activation runs `pkg-audit` against the new generation. Run it
+manually to check the active generation, not unactivated edits. It reads
+`/usr/bin/pacman -Qqe` (including Yay installs), never changes packages and
+does not block activation, even if Pacman fails. It checks explicit names,
+not versions, dependency-only installs, or other package managers.
+
+- **Missing**: restore the explicit install or remove the obsolete requirement.
+- **Undeclared**: in an interactive terminal, `pkg-audit` (including during
+  activation) offers one `(y/N)` prompt to add all listed names to the manifest
+  in `~/Documents/repo/home`. Only `y` or `Y` accepts. Decline to add a subset
+  manually. Missing names stay in the file. No commit is made. Review the diff;
+  the next switch picks up the edit. A missing, symlinked or diverging checkout
+  manifest is not updated. Non-interactive runs only report differences.
+- **Possible duplicates**: choose one installer. The audit compares explicit Arch
+  names with `lib.getName` for `home.packages`, not executable names. In
+  `home/packages/default.nix`, add alternate names to `aliases`, for example
+  `engram-bin = [ "engram" ];`. Exact matches still count. If both installs
+  are necessary, record a specific reason under `exceptions`, for example
+  `git.git = "System tooling requires /usr/bin/git; user shell uses Nix Git.";`.
+  Exceptions only suppress that pair, never manifest drift.
+
 ### Continuous integration
 
 `.github/workflows/tests.yml` runs one `Tests` job on every repository branch

@@ -73,29 +73,6 @@ exige token, soit conditionner service worker et secret ensemble si état
 **Validation.** Dans copie temporaire, retirer fichier token : évaluation doit
 échouer avec message explicite, pas au runtime.
 
-### 5. Corriger aliases k9s
-
-**Constat.** `home/programs/k9s.nix` imbrique `aliases` alors que module Home
-Manager l'ajoute déjà. Le YAML généré risque `aliases.aliases.dp` au lieu de
-`aliases.dp`.
-
-**Action.** Retirer niveau interne redondant.
-
-**Validation.** Inspecter `aliases.yaml` dans résultat activation puis tester
-aliases dans k9s.
-
-### 6. Corriger plugin Zsh `kmux`
-
-**Constat.** Le plugin appelle `exit 1` depuis fonctions sourcées : une erreur
-peut fermer shell interactif. L'annulation FZF peut ensuite appeler tmuxp avec
-nom vide.
-
-**Action.** Remplacer `exit` par `return`, vérifier résultat FZF, citer
-variables et utiliser `$HOME`.
-
-**Validation.** Tester répertoire absent, kubeconfig absent, liste vide et
-annulation FZF dans shell jetable.
-
 ### 7. Corriger fallback de sortie Hyprland
 
 **Constat.** `hyprctl dispatch 'hl.dsp.exit()'` est expression Lua, pas

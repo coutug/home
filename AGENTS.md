@@ -18,6 +18,9 @@ This repo manages Home Manager profiles, NixOS host configurations, and SOPS-enc
 
 ## Global rules
 - Keep all changes declarative and reproducible through the flake.
+- For workstation package ownership, manifests, aliases and justified duplicates,
+  follow README.md → Workstation package audit. Only add undeclared names
+  after interactive confirmation. Never change installed packages during audit.
 - Do not run deployment commands (`home-manager switch`, `nixos-rebuild`, `nixos-anywhere`) without explicit approval.
 - Never commit plaintext secrets; use SOPS.
 - Run `nix flake check` before push or deployment.
