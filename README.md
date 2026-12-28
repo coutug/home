@@ -75,6 +75,61 @@ Validate with `renovate-config-validator --strict` and inspect discovery with
 After merging, dispatch twice with an update pending. Verify the same bot
 PR remains open and its branch push passes `Tests` with lock changes forbidden.
 
+#### Dependency coverage
+
+At `cfd2b2d`, Renovate 45.56.4 extracted 33 records, not 33 independent
+updates. Compare names, not just totals, when auditing a new pin:
+
+| Manager | Records | Ownership |
+| --- | ---: | --- |
+| Nix | 15 | Lock maintenance for nixpkgs, home-manager, nixgl, sops-nix, disko, k0s-nix, nvim-config, backend-wezterm, sync-panes and five `skills-*` inputs. OpenCode also appears here; only its release rule changes the tag. |
+| GitHub Actions | 6 | Checkout, install-nix-action, Renovate action, Renovate image and both Ubuntu runner declarations. |
+| Custom release rules | 5 | OpenCode, Agent Orchestrator, OCMonitor and both Engram sources. The four `file+https` inputs are absent from native extraction. |
+| Custom runtime rules | 5 | Goal plugin, notifier, skill creator, Chrome DevTools and Kubernetes MCP servers. |
+| Custom Helm rules | 2 | Prometheus operator CRDs and Cilium. |
+
+The [first run](https://github.com/coutug/home/actions/runs/52348860194)
+found 34 records. [PR #39](https://github.com/coutug/home/pull/39) updated
+the OpenCode tag and lock together. After `oc-show-model` was commented out,
+the [second run](https://github.com/coutug/home/actions/runs/52350552638)
+dropped one runtime record, left #40 closed and added no commits to #31 or
+#39. [PR #32](https://github.com/coutug/home/pull/32) isolated the Checkout
+upgrade from v4 to v7.
+
+Profile maintainers own three image tags outside these managers: netshoot
+and busybox in `home/programs/k9s.nix`, and vLLM in `home/programs/vllm.nix`.
+These are embedded in Nix commands or configuration, not container manifests.
+Review upstream tags and edit the image reference directly; check the debug
+command or desktop GPU compatibility before use. `ubuntu:latest` is floating,
+not a version pin. State versions and platform channel migrations are out of scope.
+
+#### Add, verify or revert a dependency
+
+Prefer a package from the locked nixpkgs. For an external source, declare
+an input in `flake.nix`, consume it from the profile and run `nix flake lock`.
+For an explicit release, add a narrowly scoped rule in `renovate.json` if
+extraction misses it. Match the upstream version format and limit any lock
+task to the named inputs and `flake.lock`. Allow only that exact command in
+`.github/workflows/renovate.yml`. Repeat extraction and check the name,
+datasource and version. A `github-token-required` entry proves discovery,
+not a successful lookup.
+
+The scheduled workflow and manual dispatch are **live**, not dry runs.
+Compare branches with the groups above. Check majors separately
+from non-breaking updates and keep both Engram sources together. Repeat on
+the same base with unchanged upstream versions: expect the same proposals,
+not new groups. To verify actual lock generation, reproduce the targeted
+update locally, save the diff and repeat it. The second diff must be identical.
+Run `nix flake check --no-update-lock-file`, the regressions in
+`.github/workflows/tests.yml` and both workstation builds for shared changes.
+
+If a lookup fails, check registry access, release naming and token expiry.
+For a missing lock diff, compare the task with the workflow allowlist and
+inspect Nix errors rather than widening the command pattern. Reject incomplete
+updates. To roll back after merge, revert the update commit (including its
+lock) on a new branch, rerun the same checks and submit a PR. Do not regenerate
+the lock during rollback: that could select newer revisions.
+
 ### Standalone workstation activation tests
 
 Run either profile independently; these opt-in tests are not part of `nix flake check`:
