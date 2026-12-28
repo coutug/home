@@ -41,6 +41,12 @@ It leaves channel references and explicit tags in `flake.nix` for manual
 review. GitHub Actions minor, patch and digest updates share a separate PR;
 major versions get individual PRs. Review and merge manually.
 
+In `home/config/opencode/opencode.jsonc`, Renovate tracks exact npm versions
+in `plugins` and `npx` commands, and `github:owner/repo#vX.Y.Z` plugin tags.
+It groups non-breaking minor and patch updates. Majors and updates flagged
+as breaking (including some `0.x` releases) stay separate. Review the JSONC
+diff for version-only changes; OpenCode and `npx` still install at runtime.
+
 Agent Orchestrator is a separate GitHub release update. Renovate replaces the
 Linux x64 AppImage tag in `flake.nix`, then runs only the allowlisted Nix
 command to refresh `agent-orchestrator` in `flake.lock`. To reproduce locally,
