@@ -1,15 +1,15 @@
-{ pkgs }:
+{ pkgs, archive, filename }:
 
-pkgs.python3Packages.buildPythonApplication rec {
+pkgs.python3Packages.buildPythonApplication {
   pname = "opencode-monitor";
-  version = "1.0.6";
+  version = pkgs.lib.removeSuffix ".tar.gz" (pkgs.lib.removePrefix "opencode_monitor-" filename);
   pyproject = true;
 
-  src = pkgs.fetchPypi {
-    pname = "opencode_monitor";
-    inherit version;
-    hash = "sha256-TzQxQ0YtJczQ5cRowRxVoI/WbF6wY3nR0gvHN3uDtLw=";
-  };
+  src = archive.outPath;
+  unpackPhase = ''
+    tar -xzf "$src"
+    sourceRoot=opencode_monitor-$version
+  '';
 
   build-system = with pkgs.python3Packages; [
     setuptools

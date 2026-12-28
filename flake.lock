@@ -200,6 +200,18 @@
         "type": "github"
       }
     },
+    "ocmonitor": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-FyjhzD5J4EG7yfKvzAcSzNua0JXVzDKoJlEvCLf7zTI=",
+        "type": "file",
+        "url": "https://files.pythonhosted.org/packages/source/o/opencode-monitor/opencode_monitor-1.0.6.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://files.pythonhosted.org/packages/source/o/opencode-monitor/opencode_monitor-1.0.6.tar.gz"
+      }
+    },
     "opencode": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -231,6 +243,7 @@
         "nixgl": "nixgl",
         "nixpkgs": "nixpkgs",
         "nvim-config": "nvim-config",
+        "ocmonitor": "ocmonitor",
         "opencode": "opencode",
         "skills-anthropic": "skills-anthropic",
         "skills-cursor": "skills-cursor",

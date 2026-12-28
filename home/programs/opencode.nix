@@ -3,12 +3,11 @@
   pkgs,
   opencode,
   engramRelease,
+  ocmonitor,
   lib,
   ...
 }:
 let
-  ocmonitor = import ./ocmonitor.nix { inherit pkgs; };
-
   engram = engramRelease.package;
   engramCommand = "${engram}/bin/engram";
   opencodeSecretsDir = ../../secrets/opencode;
