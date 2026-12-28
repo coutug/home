@@ -9,6 +9,27 @@
         "file\\+https://github\\.com/(?<depName>OrchestratorInc/agent-orchestrator)/releases/download/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/agent-orchestrator-linux-x64\\.AppImage"
       ],
       "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^home/config/opencode/opencode\\.jsonc$/"],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*\"plugins\"\\s*:\\s*\\[[^\\]]*\\]|(?:^|\\n)[ \\t]*\"command\"\\s*:\\s*\\[\\s*\"npx\"\\s*,\\s*(?:\"-y\"\\s*,\\s*)?\"[^\"]+\"",
+        "(?:\\[|,|\\n)\\s*\"(?<depName>(?:@[\\w.-]+/)?[\\w.-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^home/config/opencode/opencode\\.jsonc$/"],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*\"plugins\"\\s*:\\s*\\[[^\\]]*\\]",
+        "(?:\\[|,|\\n)\\s*\"github:(?<depName>[\\w.-]+/[\\w.-]+)#(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "datasourceTemplate": "github-tags"
     }
   ],
   "nix": { "enabled": true },
@@ -18,6 +39,12 @@
     "groupName": "Flake inputs"
   },
   "packageRules": [
+    {
+      "matchFileNames": ["home/config/opencode/opencode.jsonc"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchJsonata": ["isBreaking != true"],
+      "groupName": "OpenCode plugins and MCP servers"
+    },
     {
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["OrchestratorInc/agent-orchestrator"],

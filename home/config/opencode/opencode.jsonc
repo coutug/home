@@ -183,7 +183,7 @@
 				"command": [
 					"npx",
 					"-y",
-					"kubernetes-mcp-server@latest",
+					"kubernetes-mcp-server@0.2.0",
 					"--read-only"
 				],
 				"disabled": true
