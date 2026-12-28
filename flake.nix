@@ -7,6 +7,10 @@
       url = "file+https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage";
       flake = false;
     };
+    ocmonitor = {
+      url = "file+https://files.pythonhosted.org/packages/source/o/opencode-monitor/opencode_monitor-1.0.6.tar.gz";
+      flake = false;
+    };
     engram-bin = {
       url = "file+https://github.com/Gentleman-Programming/engram/releases/download/v3.7.2/engram_3.7.2_linux_amd64.tar.gz";
       flake = false;
@@ -110,6 +114,11 @@
         plugin = self.inputs.engram-plugin;
       };
       engramRelease = import ./home/programs/engram.nix engramArgs;
+      ocmonitor = import ./home/programs/ocmonitor.nix {
+        inherit pkgs;
+        archive = self.inputs.ocmonitor;
+        filename = baseNameOf (url "ocmonitor");
+      };
       opencodeSkillSources = {
         inherit
           skills-mattpocock
@@ -176,6 +185,7 @@
               nixgl
               agent-orchestrator
               engramRelease
+              ocmonitor
               sops-nix
               opencode
               nvim-config
@@ -195,6 +205,7 @@
               nixgl
               agent-orchestrator
               engramRelease
+              ocmonitor
               sops-nix
               opencode
               nvim-config

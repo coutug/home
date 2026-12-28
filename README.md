@@ -56,6 +56,10 @@ Run `nix flake check --no-update-lock-file` and build both workstation tests
 below before merging. If the asset is missing or the lock is stale, leave
 the PR unmerged.
 
+Renovate tracks OCMonitor through the PyPI source filename in `flake.nix`.
+After changing the filename, run `nix flake update ocmonitor` and verify
+only that input changed. Both workstation tests run `ocmonitor --help`.
+
 Validate with `renovate-config-validator --strict` and inspect discovery with
 `LOG_LEVEL=debug RENOVATE_CONFIG="$(cat renovate.json)" renovate --platform=local --dry-run=extract`.
 After merging, dispatch twice with an update pending. Verify the same bot
