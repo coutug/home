@@ -7,6 +7,14 @@
       url = "file+https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.14.8/agent-orchestrator-linux-x64.AppImage";
       flake = false;
     };
+    engram-bin = {
+      url = "file+https://github.com/Gentleman-Programming/engram/releases/download/v3.7.2/engram_3.7.2_linux_amd64.tar.gz";
+      flake = false;
+    };
+    engram-plugin = {
+      url = "file+https://raw.githubusercontent.com/Gentleman-Programming/engram/v3.7.2/plugin/opencode/engram.ts";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -92,6 +100,16 @@
         config.allowUnfree = true;
         overlays = [ nixgl.overlay ];
       };
+      lock = builtins.fromJSON (builtins.readFile ./flake.lock);
+      url = name: lock.nodes.${lock.nodes.root.inputs.${name}}.locked.url;
+      engramArgs = {
+        inherit pkgs;
+        binaryUrl = url "engram-bin";
+        pluginUrl = url "engram-plugin";
+        archive = self.inputs.engram-bin;
+        plugin = self.inputs.engram-plugin;
+      };
+      engramRelease = import ./home/programs/engram.nix engramArgs;
       opencodeSkillSources = {
         inherit
           skills-mattpocock
@@ -149,6 +167,7 @@
           '';
     in
     {
+      checks.${system}.engram = import ./tests/engram.nix engramArgs;
       homeConfigurations = {
         laptop = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
@@ -156,6 +175,7 @@
             inherit
               nixgl
               agent-orchestrator
+              engramRelease
               sops-nix
               opencode
               nvim-config
@@ -174,6 +194,7 @@
             inherit
               nixgl
               agent-orchestrator
+              engramRelease
               sops-nix
               opencode
               nvim-config

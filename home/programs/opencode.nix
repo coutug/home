@@ -2,33 +2,15 @@
   config,
   pkgs,
   opencode,
+  engramRelease,
   lib,
   ...
 }:
 let
   ocmonitor = import ./ocmonitor.nix { inherit pkgs; };
 
-  engramRelease = builtins.fromJSON (builtins.readFile ./engram-version.json);
-  engramVersion = engramRelease.version;
-  engram = pkgs.stdenvNoCC.mkDerivation {
-    pname = "engram";
-    version = engramVersion;
-    src = pkgs.fetchurl {
-      url = "https://github.com/Gentleman-Programming/engram/releases/download/v${engramVersion}/engram_${engramVersion}_linux_amd64.tar.gz";
-      hash = engramRelease.binaryHash;
-    };
-    sourceRoot = ".";
-    installPhase = ''
-      install -Dm755 engram "$out/bin/engram"
-    '';
-    meta.platforms = [ "x86_64-linux" ];
-  };
-  engramPlugin = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/Gentleman-Programming/engram/v${engramVersion}/plugin/opencode/engram.ts";
-    hash = engramRelease.pluginHash;
-  };
+  engram = engramRelease.package;
   engramCommand = "${engram}/bin/engram";
-  engramPluginSource = builtins.readFile engramPlugin;
   opencodeSecretsDir = ../../secrets/opencode;
   opencodeSecrets = builtins.readDir opencodeSecretsDir;
   opencodeSecretNames = builtins.filter (name: opencodeSecrets.${name} == "regular") (
@@ -157,10 +139,7 @@ in
       "opencode/AGENTS.md".source = ../config/opencode/AGENTS.md;
       "opencode/plugins/engram.ts".text =
         builtins.replaceStrings [ ''?? "engram"'' ] [ ''?? "${engramCommand}"'' ]
-          (
-            assert pkgs.lib.hasInfix ''?? "engram"'' engramPluginSource;
-            engramPluginSource
-          );
+          engramRelease.pluginSource;
     };
   };
 }

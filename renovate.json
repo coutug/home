@@ -6,6 +6,16 @@
       "customType": "regex",
       "managerFilePatterns": ["/^flake\\.nix$/"],
       "matchStrings": [
+        "file\\+https://github\\.com/(?<depName>Gentleman-Programming/engram)/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/engram_\\d+\\.\\d+\\.\\d+_linux_amd64\\.tar\\.gz",
+        "file\\+https://raw\\.githubusercontent\\.com/(?<depName>Gentleman-Programming/engram)/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/plugin/opencode/engram\\.ts"
+      ],
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^flake\\.nix$/"],
+      "matchStrings": [
         "file\\+https://github\\.com/(?<depName>OrchestratorInc/agent-orchestrator)/releases/download/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/agent-orchestrator-linux-x64\\.AppImage"
       ],
       "datasourceTemplate": "github-releases"
@@ -39,6 +49,17 @@
     "groupName": "Flake inputs"
   },
   "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["Gentleman-Programming/engram"],
+      "groupName": "Engram",
+      "postUpgradeTasks": {
+        "executionMode": "branch",
+        "installTools": { "nix": {} },
+        "commands": ["nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update engram-bin engram-plugin"],
+        "fileFilters": ["flake.lock"]
+      }
+    },
     {
       "matchFileNames": ["home/config/opencode/opencode.jsonc"],
       "matchUpdateTypes": ["minor", "patch"],

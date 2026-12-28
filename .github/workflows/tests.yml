@@ -24,7 +24,6 @@ jobs:
       - name: Run standalone regressions
         run: |
           python3 tests/test_cleanup.py
-          python3 tests/test_engram_update.py
           python3 tests/test_kubeconfig_permissions.py
           node --test tests/opencode-config-diff.test.mjs
           nix build -L --no-link --no-update-lock-file --impure --file tests/k9s-aliases.nix
