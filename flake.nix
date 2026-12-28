@@ -28,7 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     opencode = {
-      url = "github:anomalyco/opencode?ref=v2.6.6";
+      url = "github:anomalyco/opencode?ref=v2.6.7";
     };
     nvim-config = {
       url = "github:coutug/nvim";
