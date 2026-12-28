@@ -48,6 +48,30 @@
         "type": "github"
       }
     },
+    "engram-bin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-WUKAgt71I5OAj2B5JUSMdF0Riq5wXrKRWjAkgqk8XE0=",
+        "type": "file",
+        "url": "https://github.com/Gentleman-Programming/engram/releases/download/v3.7.2/engram_3.7.2_linux_amd64.tar.gz"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/Gentleman-Programming/engram/releases/download/v3.7.2/engram_3.7.2_linux_amd64.tar.gz"
+      }
+    },
+    "engram-plugin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-ftgnsQGaWpd4cIsqLV6Fslv5NBvxphKqBZ+774vq5Xg=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/Gentleman-Programming/engram/v3.7.2/plugin/opencode/engram.ts"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/Gentleman-Programming/engram/v3.7.2/plugin/opencode/engram.ts"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -200,6 +224,8 @@
         "agent-orchestrator": "agent-orchestrator",
         "backend-wezterm": "backend-wezterm",
         "disko": "disko",
+        "engram-bin": "engram-bin",
+        "engram-plugin": "engram-plugin",
         "home-manager": "home-manager",
         "k0s-nix": "k0s-nix",
         "nixgl": "nixgl",

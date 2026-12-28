@@ -120,20 +120,20 @@ installs the managed link. `home-manager switch` requires separate approval.
 
 ### Update Engram
 
-Home Manager pins the Linux x86_64 release binary and the OpenCode plugin to the
-same Engram version in `home/programs/engram-version.json`. To update both hashes
-and the version together, run:
+Renovate updates the Linux x86_64 archive and OpenCode plugin in one PR.
+To reproduce, change both tags and the archive filename in `flake.nix` to
+the same stable release, then run:
 
 ```sh
-python3 scripts/update-engram.py 3.7.2  # replace with the desired stable release
-python3 tests/test_engram_update.py
-nix flake check
+nix flake update engram-bin engram-plugin
+nix flake check --no-update-lock-file
 nix build --no-link .#homeConfigurations.laptop.activationPackage .#homeConfigurations.desktop.activationPackage
 ```
 
-Review the upstream release and generated diff before deploying. The script
-downloads the release archive and plugin source to calculate their Nix hashes; it does not verify
-signatures or activate anything. After an approved Home Manager activation,
+Review both locked URLs and hashes. Flake checks build the binary and reject
+mismatched tags and incomplete plugin exports. If upstream changes the final
+export, review the plugin integration before adjusting the check.
+After an approved Home Manager activation,
 restart any existing Engram HTTP server through its owner and compare
 `engram version` with the version in `curl -fsS http://127.0.0.1:7437/health`.
 Verify the actual executable selected by `command -v engram`; an older yay
