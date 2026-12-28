@@ -26,7 +26,7 @@ run succeeds.
 
 ### Renovate
 
-Renovate runs Mondays at 05:17 UTC or via **Actions → Renovate → Run workflow**
+Renovate runs Mondays at 01:00 UTC or via **Actions → Renovate → Run workflow**
 on the default branch. Store `RENOVATE_TOKEN` as a repository Actions secret.
 Use a fine-grained PAT limited to this repository, with Contents,
 Pull requests and Workflows read/write (Metadata read is automatic).
