@@ -4,6 +4,15 @@
   "customManagers": [
     {
       "customType": "regex",
+      "managerFilePatterns": ["/^hosts/k0s/k0s-config\\.nix$/"],
+      "matchStrings": [
+        "name = \"prom-crds\";\\s+url = \"(?<registryUrl>https://[^\"]+)\";[\\s\\S]*?chartname = \"prom-crds/(?<depName>prometheus-operator-crds)\";\\s+version = \"(?<currentValue>[^\"]+)\"",
+        "name = \"cilium\";\\s+url = \"(?<registryUrl>https://[^\"]+)\";[\\s\\S]*?chartname = \"cilium/(?<depName>cilium)\";\\s+version = \"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "helm"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": ["/^flake\\.nix$/"],
       "matchStrings": [
         "github:(?<depName>anomalyco/opencode)\\?ref=v(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
@@ -67,6 +76,12 @@
     "groupName": "Flake inputs"
   },
   "packageRules": [
+    {
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["cilium"],
+      "ignoreUnstable": false,
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+-pre\\.\\d+$/"
+    },
     {
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["anomalyco/opencode"],
